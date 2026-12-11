@@ -607,7 +607,7 @@ section[id], main[id] { scroll-margin-top: 84px; }
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .topbar nav .nav-cta { margin-left: 0; }
+  .topbar nav .nav-cta { margin-left: 0; white-space: nowrap; padding: 8px 12px; }
   section[id], main[id] { scroll-margin-top: 64px; }
 }
 
