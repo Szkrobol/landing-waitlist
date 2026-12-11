@@ -1,46 +1,366 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landing i lista oczekujących</title>
-<meta name="description" content="Strona produktu z zapisem na listę oczekujących na Supabase, bez backendu i bez Base44.">
+<title>Agent FAQ dla biur rachunkowych: odpowiedzi na powtarzalne pytania klientów</title>
+<meta name="description" content="Agent odpowiada klientom biura rachunkowego na pytania o terminy, dokumenty i status rozliczenia. Tylko na podstawie materiałów biura, z przekazaniem do człowieka. Zapisz się na pilotaż.">
+<meta name="author" content="Tymoteusz Szkrobol">
+<meta name="robots" content="index, follow">
 <meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0f14">
+<link rel="canonical" href="https://szkrobol.github.io/landing-waitlist/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/landing.css">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Agent FAQ dla biur rachunkowych">
+<meta property="og:title" content="Agent FAQ dla biur rachunkowych">
+<meta property="og:description" content="Powtarzalne pytania klientów biura: terminy, dokumenty, status. Agent odpowiada w Twoim imieniu, a sprawy sporne przekazuje człowiekowi.">
+<meta property="og:url" content="https://szkrobol.github.io/landing-waitlist/">
+<meta property="og:image" content="https://szkrobol.github.io/landing-waitlist/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent FAQ dla biur rachunkowych: zapis na pilotaż">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent FAQ dla biur rachunkowych">
+<meta name="twitter:description" content="Powtarzalne pytania klientów biura: terminy, dokumenty, status. Agent odpowiada, człowiek decyduje.">
+<meta name="twitter:image" content="https://szkrobol.github.io/landing-waitlist/assets/og.png">
+
+<script>document.documentElement.className = 'js';</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://szkrobol.github.io/landing-waitlist/#strona",
+      "url": "https://szkrobol.github.io/landing-waitlist/",
+      "name": "Agent FAQ dla biur rachunkowych",
+      "inLanguage": "pl-PL",
+      "publisher": { "@id": "https://szkrobol.github.io/landing-waitlist/#osoba" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://szkrobol.github.io/landing-waitlist/#osoba",
+      "name": "Tymoteusz Szkrobol",
+      "url": "https://github.com/Szkrobol"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://szkrobol.github.io/landing-waitlist/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Czy agent udziela porad podatkowych?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nie. Agent odpowiada tylko na pytania administracyjne: terminy, komplet dokumentów, status rozliczenia, czy dokument wpłynął. Pytania o interpretację przepisów, decyzje i sprawy sporne trafiają do człowieka w biurze."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Co się dzieje, gdy agent nie zna odpowiedzi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Przekazuje pytanie osobie w biurze i oznacza je jako otwarte. Klient dostaje informację, że odpowiedź przygotuje księgowa lub księgowy, a nie wymyśloną treść."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gdzie trafiają dane z tej strony?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Adres e-mail trafia do bazy Supabase wskazanej w konfiguracji strony, do tabeli waitlist. Odczyt jest zablokowany dla klucza publicznego, więc nikt poza administratorem nie widzi listy. Szczegóły opisuje polityka prywatności."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ile trwa wdrożenie i czy trzeba zmieniać system księgowy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wdrożenie pilotażu to od 4 do 6 godzin pracy: zebranie dokumentów i najczęstszych pytań, przygotowanie bazy wiedzy, test na prawdziwych pytaniach. Nie trzeba zmieniać systemu księgowego ani niczego integrować."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<main class="wrap">
-  <header class="hero">
-    <div class="brand"><span class="mark">TS</span> Szkrobol · projekt</div>
-    <h1>Landing i lista oczekujących</h1>
-    <p class="lead">Strona produktu z zapisem na listę oczekujących na Supabase, bez backendu i bez Base44.</p>
-    <div class="badges">
-      <span class="badge wip">w budowie</span>
-      <span class="badge">bez zależności od Base44</span>
-      <span class="badge">GitHub Pages</span>
-      <span class="badge">MIT</span>
-    </div>
-  </header>
+<a class="skip" href="#tresc">Przejdź do treści</a>
 
-  <section class="card">
-    <h2>Co tu będzie</h2>
-    <p>To jest szkielet repozytorium. Aplikacja powstaje w sesji-orchestratorze, zgodnie z briefem i kryteriami akceptacji.</p>
-    <h3>Dokumenty</h3>
-    <ul>
-      <li><a href="https://github.com/Szkrobol/landing-waitlist/blob/main/BRIEF.md">BRIEF.md</a> — zakres, ekrany, kryteria akceptacji</li>
-      <li><a href="https://github.com/Szkrobol/landing-waitlist/blob/main/README.md">README.md</a> — jak uruchomić i wdrożyć</li>
-      <li><a href="https://github.com/Szkrobol/landing-waitlist/issues/1">Issue #1</a> — zadanie orchestratora</li>
-    </ul>
-    <div class="btn-row">
-      <a class="btn primary" href="https://github.com/Szkrobol/landing-waitlist">Repozytorium</a>
-      <a class="btn" href="https://github.com/Szkrobol/landing-waitlist/blob/main/BRIEF.md">Brief</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#gora">
+      <span class="mark" aria-hidden="true">FAQ</span>
+      <span>Agent FAQ dla biur rachunkowych</span>
+    </a>
+    <nav aria-label="Sekcje strony">
+      <a href="#problem">Problem</a>
+      <a href="#jak-dziala">Jak działa</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#zapis">Zapisz się</a>
+    </nav>
+  </div>
+</header>
+
+<main id="tresc">
+  <section class="hero" id="gora">
+    <div class="wrap">
+      <p class="eyebrow">Pilotaż 14 dni, płatność po potwierdzonym efekcie</p>
+      <h1>Klient pyta o termin i dokumenty. Agent odpowiada, zanim ktoś odłoży słuchawkę.</h1>
+      <p class="lead">
+        Agent FAQ odpowiada klientom biura rachunkowego na powtarzalne pytania: kiedy będzie rozliczenie,
+        jakie dokumenty dosłać, czy faktura wpłynęła, co z zaliczką. Korzysta wyłącznie z materiałów biura
+        i przekazuje człowiekowi wszystko, czego nie powinien rozstrzygać sam.
+      </p>
+      <div class="hero-akcje">
+        <a class="btn primary" href="#zapis">Zapisz się na pilotaż</a>
+        <a class="btn" href="#jak-dziala">Zobacz, jak działa</a>
+      </div>
+      <ul class="hero-fakty">
+        <li>Zapis to jedno pole: e-mail</li>
+        <li>Bez integracji z systemem księgowym</li>
+        <li>Bez zobowiązania i bez opłaty wdrożeniowej w pilocie</li>
+      </ul>
     </div>
   </section>
 
-  <footer>
-    <span>Tymoteusz Szkrobol · 11.12.2026</span>
-    <span>Działa bez Base44: statyczny hosting, zero encji i backendów.</span>
-  </footer>
+  <section class="sekcja" id="problem">
+    <div class="wrap">
+      <p class="eyebrow">Problem</p>
+      <h2>Nie chodzi o jedno pytanie. Chodzi o ich liczbę.</h2>
+      <p class="sekcja-lead">
+        W biurze na 150 klientów te same pytania wracają codziennie, tylko w innej kolejności.
+        Poniżej przykładowe wyliczenie, nie dane rynkowe: 25 pytań dziennie po 5 minut to około dwóch godzin pracy.
+      </p>
+      <div class="karty karty-3">
+        <article class="karta stat">
+          <p class="stat-liczba">80%</p>
+          <p class="stat-opis">pytań się powtarza: terminy, dokumenty, status, potwierdzenia wpłat.</p>
+        </article>
+        <article class="karta stat">
+          <p class="stat-liczba">5 min</p>
+          <p class="stat-opis">tyle średnio zajmuje znalezienie odpowiedzi i odpisanie na jedno pytanie.</p>
+        </article>
+        <article class="karta stat">
+          <p class="stat-liczba">2 h</p>
+          <p class="stat-opis">dziennie przy 25 pytaniach. Miesięcznie około 40 godzin pracy biura.</p>
+        </article>
+      </div>
+      <p class="przypis">
+        Wyliczenie jest przykładem, nie badaniem. Twoje liczby mogą być inne i o nie właśnie pytam w audycie.
+      </p>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja-ramka" id="jak-dziala">
+    <div class="wrap">
+      <p class="eyebrow">Jak działa</p>
+      <h2>Trzy kroki, zero integracji</h2>
+      <ol class="kroki">
+        <li class="karta">
+          <span class="krok-numer" aria-hidden="true">1</span>
+          <h3>Wgrywasz materiały biura</h3>
+          <p>Najczęstsze pytania z odpowiedziami, wzory pism, terminy, lista dokumentów. To, co i tak masz w mailach i segregatorach.</p>
+        </li>
+        <li class="karta">
+          <span class="krok-numer" aria-hidden="true">2</span>
+          <h3>Agent odpowiada w Twoim imieniu</h3>
+          <p>Tylko z tych materiałów. Gdy pytanie wychodzi poza zakres, trafia do człowieka z krótkim podsumowaniem sprawy.</p>
+        </li>
+        <li class="karta">
+          <span class="krok-numer" aria-hidden="true">3</span>
+          <h3>Dostajesz raport</h3>
+          <p>Ile pytań przyszło, o czym były, ile agent przejął i co zostało do decyzji. Na tej podstawie wiesz, czy zostawiasz pilotaż.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sekcja" id="demo">
+    <div class="wrap">
+      <p class="eyebrow">Demo</p>
+      <h2>Tak wygląda rozmowa</h2>
+      <p class="sekcja-lead">
+        Pytanie administracyjne, odpowiedź z materiałów biura, a przy sprawie spornego charakteru przekazanie do człowieka.
+      </p>
+      <div class="demo-ramka">
+        <div class="demo-pasek">
+          <span class="demo-kropka" aria-hidden="true"></span>
+          <span>Agent FAQ, przykładowa rozmowa</span>
+        </div>
+        <div class="demo-rozmowa" role="img" aria-label="Przykładowa rozmowa: klient pyta, kiedy dostanie informację o wysokości podatku za listopad. Agent odpowiada, że rozliczenie będzie do 20 grudnia i prosi o brakujące faktury. Drugie pytanie dotyczy odliczenia kosztu samochodu, agent przekazuje je księgowej.">
+          <div class="wiad wiad-klient">
+            <p class="wiad-autor">Klient biura</p>
+            <p>Kiedy dostanę informację o wysokości podatku za listopad?</p>
+          </div>
+          <div class="wiad wiad-agent">
+            <p class="wiad-autor">Agent</p>
+            <p>Rozliczenie za listopad przygotowujemy do 20 grudnia. Brakuje mi dwóch faktur: za paliwo z 12.11 i za usługę serwisową z 18.11. Po ich dosłaniu wyliczenie będzie gotowe tego samego dnia.</p>
+            <p class="wiad-meta">Źródło: materiały biura, sekcja „Terminy rozliczeń”</p>
+          </div>
+          <div class="wiad wiad-klient">
+            <p class="wiad-autor">Klient biura</p>
+            <p>Czy mogę odliczyć cały koszt samochodu, którym jeżdżę też prywatnie?</p>
+          </div>
+          <div class="wiad wiad-eskalacja">
+            <p class="wiad-autor">Agent, przekazano do człowieka</p>
+            <p>To pytanie wymaga decyzji księgowej, więc przekazuję je wraz z kontekstem. Odpowie pani Anna do końca dnia.</p>
+          </div>
+        </div>
+      </div>
+      <p class="przypis">To ilustracja przepływu, nie zrzut z wdrożenia. Prawdziwe odpowiedzi zależą od materiałów biura.</p>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja-ramka" id="cennik">
+    <div class="wrap">
+      <p class="eyebrow">Cennik</p>
+      <h2>Najpierw audyt, potem pilotaż</h2>
+      <p class="sekcja-lead">Ceny netto. Oferta wstępna dla pierwszych biur, może się zmienić przed startem pilotażu.</p>
+      <div class="karty karty-3 cennik">
+        <article class="karta">
+          <h3>Audyt</h3>
+          <p class="cena"><strong>0 zł</strong></p>
+          <p>15 minut rozmowy i jednostronicowe wyliczenie: ile pytań, ile minut, ile złotych miesięcznie.</p>
+          <p class="cena-uwaga">Bez zobowiązania, także gdy nie zaczniemy współpracy.</p>
+        </article>
+        <article class="karta karta-wyrozniona">
+          <p class="etykieta">Rekomendowane</p>
+          <h3>Pilotaż 14 dni</h3>
+          <p class="cena"><strong>390 zł</strong><span>/mies.</span></p>
+          <p>Agent odpowiadający na prawdziwe pytania klientów, baza wiedzy z materiałów biura, raport z 14 dni.</p>
+          <p class="cena-uwaga">Płatność po potwierdzonym efekcie. Bez opłaty wdrożeniowej, rezygnacja bez konsekwencji.</p>
+        </article>
+        <article class="karta">
+          <h3>Wdrożenie od razu</h3>
+          <p class="cena"><strong>990 zł</strong><span> + 190 zł/mies.</span></p>
+          <p>Pełne wdrożenie bez pilotażu, cena startowa przez 6 miesięcy w zamian za referencję.</p>
+          <p class="cena-uwaga">Dla biur, które chcą zacząć od razu i zgodzić się na opis przypadku.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">Pytania</p>
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Czy agent udziela porad podatkowych?</summary>
+          <p>Nie. Agent odpowiada tylko na pytania administracyjne: terminy, komplet dokumentów, status rozliczenia, czy dokument wpłynął. Pytania o interpretację przepisów, decyzje i sprawy sporne trafiają do człowieka w biurze.</p>
+        </details>
+        <details>
+          <summary>Co się dzieje, gdy agent nie zna odpowiedzi?</summary>
+          <p>Przekazuje pytanie osobie w biurze i oznacza je jako otwarte. Klient dostaje informację, że odpowiedź przygotuje księgowa lub księgowy, a nie wymyśloną treść.</p>
+        </details>
+        <details>
+          <summary>Gdzie trafiają dane z tej strony?</summary>
+          <p>Adres e-mail trafia do bazy Supabase wskazanej w konfiguracji strony, do tabeli <code>waitlist</code>. Odczyt jest zablokowany dla klucza publicznego, więc nikt poza administratorem nie widzi listy. Szczegóły opisuje <a href="polityka-prywatnosci.html">polityka prywatności</a>.</p>
+        </details>
+        <details>
+          <summary>Ile trwa wdrożenie i czy trzeba zmieniać system księgowy?</summary>
+          <p>Wdrożenie pilotażu to od 4 do 6 godzin pracy: zebranie dokumentów i najczęstszych pytań, przygotowanie bazy wiedzy, test na prawdziwych pytaniach. Nie trzeba zmieniać systemu księgowego ani niczego integrować.</p>
+        </details>
+        <details>
+          <summary>Jak zrezygnować z listy?</summary>
+          <p>Jedna wiadomość na <a href="mailto:TymoteuszSzkrobol@gmail.com" data-rola="adres-kontaktowy">TymoteuszSzkrobol@gmail.com</a>. Adres jest usuwany z bazy, bez pytań i bez tłumaczenia się.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja-zapis" id="zapis">
+    <div class="wrap wrap-waski">
+      <div class="karta karta-zapisu" data-rola="karta-zapisu">
+        <h2>Zapisz się na pilotaż</h2>
+        <p class="sekcja-lead">
+          Zostaw e-mail. Odezwę się, gdy pilotaż będzie gotowy do startu. Jedna wiadomość na temat, bez newslettera.
+        </p>
+
+        <form data-rola="formularz" novalidate>
+          <div class="pole">
+            <label for="email">E-mail <span class="wymagane">(wymagany)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+                   placeholder="imie@biuro.pl" maxlength="254" aria-describedby="email-opis" required>
+            <p class="pole-opis" id="email-opis" hidden></p>
+          </div>
+
+          <div class="pole">
+            <label for="firma">Nazwa firmy <span class="opcjonalne">(opcjonalnie)</span></label>
+            <input type="text" id="firma" name="firma" autocomplete="organization"
+                   placeholder="Biuro Rachunkowe" maxlength="120" aria-describedby="firma-opis">
+            <p class="pole-opis" id="firma-opis" hidden></p>
+          </div>
+
+          <div class="pole pole-pulapka" aria-hidden="true">
+            <label for="strona_www">Nie wypełniaj tego pola</label>
+            <input type="text" id="strona_www" name="strona_www" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="pole pole-zgoda">
+            <input type="checkbox" id="zgoda" name="zgoda" aria-describedby="zgoda-opis" required>
+            <label for="zgoda">
+              Zgadzam się na zapis adresu e-mail i kontakt w sprawie pilotażu.
+              Administratorem danych jest <span data-rola="podpis">Tymoteusz Szkrobol</span>.
+              Więcej w <a href="polityka-prywatnosci.html">polityce prywatności</a>.
+            </label>
+            <p class="pole-opis" id="zgoda-opis" hidden></p>
+          </div>
+
+          <p class="blad-formularza" data-rola="blad-formularza" role="alert" hidden></p>
+
+          <button class="btn primary btn-szeroki" type="submit">Zapisz mnie na listę</button>
+
+          <noscript>
+            <div class="bez-js">
+              <p><strong>Formularz wymaga włączonego JavaScriptu.</strong> Możesz zapisać się mailem, bez formularza:</p>
+              <p><a class="btn" href="mailto:TymoteuszSzkrobol@gmail.com?subject=Zapis%20na%20list%C4%99%20oczekuj%C4%85cych%3A%20agent%20FAQ%20dla%20biur%20rachunkowych&amp;body=Dzie%C5%84%20dobry%2C%0A%0Achc%C4%99%20zapisa%C4%87%20si%C4%99%20na%20list%C4%99%20oczekuj%C4%85cych%20na%20pilota%C5%BC%20agenta%20FAQ%20dla%20biur%20rachunkowych.%0A%0AE-mail%3A%20%0AFirma%3A%20%0A%0AZgadzam%20si%C4%99%20na%20zapis%20adresu%20i%20kontakt%20w%20sprawie%20pilota%C5%BCu.">Napisz maila z zapisem</a></p>
+            </div>
+          </noscript>
+
+          <p class="formularz-uwaga">
+            Nie wysyłamy newslettera i nie przekazujemy adresu nikomu innemu. Wypis: jedna wiadomość na
+            <a href="mailto:TymoteuszSzkrobol@gmail.com" data-rola="adres-kontaktowy">TymoteuszSzkrobol@gmail.com</a>.
+          </p>
+        </form>
+      </div>
+
+      <div class="karta karta-zapisu potwierdzenie" data-rola="potwierdzenie" hidden aria-live="polite">
+        <p class="potwierdzenie-znak" aria-hidden="true">✓</p>
+        <h2 data-rola="potwierdzenie-naglowek">Jesteś na liście</h2>
+        <p data-rola="potwierdzenie-opis"></p>
+        <p class="potwierdzenie-przypis" data-rola="potwierdzenie-przypis" hidden>
+          Jeśli program pocztowy się nie otworzył, <a href="#zapis" id="sprobuj-ponownie">spróbuj jeszcze raz</a>
+          albo napisz na <a href="mailto:TymoteuszSzkrobol@gmail.com" data-rola="adres-kontaktowy">TymoteuszSzkrobol@gmail.com</a>.
+        </p>
+        <p><a class="btn" href="#gora">Wróć na górę strony</a></p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="stopka">
+  <div class="wrap stopka-inner">
+    <p>© <span data-rola="rok">2026</span> <span data-rola="podpis">Tymoteusz Szkrobol</span>. Strona statyczna, zapis w bazie Supabase.</p>
+    <p>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/Szkrobol/landing-waitlist">Kod na GitHubie</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:TymoteuszSzkrobol@gmail.com" data-rola="adres-kontaktowy">TymoteuszSzkrobol@gmail.com</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script type="module" src="assets/app.js"></script>
 </body>
 </html>

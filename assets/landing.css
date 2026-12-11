@@ -1,0 +1,610 @@
+/* assets/landing.css
+   Style strony zapisu. Bazuje na zmiennych z assets/theme.css, nie powtarza palety.
+   Jedna kolumna, sekcje z kotwicami, zero zewnętrznych fontów i obrazów. */
+
+:root {
+  --akcent-tekst: #7fb0ff;
+  --max: 940px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --akcent-tekst: #1d5fd0;
+  }
+}
+
+/* Linki w tekście: ciemniejszy odcień akcentu i podkreślenie,
+   żeby nie były rozróżnialne tylko kolorem (WCAG 1.4.1). */
+a { color: var(--akcent-tekst); }
+
+.karta p a,
+.pole label a,
+.formularz-uwaga a,
+.faq details p a,
+.potwierdzenie p a,
+.stopka a {
+  color: var(--akcent-tekst);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body {
+  background:
+    radial-gradient(900px 480px at 20% -10%, rgba(79, 140, 255, .16), transparent 60%),
+    radial-gradient(700px 420px at 90% 0%, rgba(126, 231, 135, .10), transparent 55%),
+    var(--bg);
+}
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.wrap-waski { max-width: 620px; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 0 0 10px 0;
+  z-index: 50;
+}
+
+.skip:focus { left: 0; }
+
+/* ---------- pasek górny ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand .mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #06111c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.topbar nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.topbar nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 9px 10px;
+  border-radius: 8px;
+}
+
+.topbar nav a:hover { color: var(--text); background: var(--surface-2); }
+
+.topbar nav .nav-cta {
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+/* ---------- sekcje ---------- */
+
+.hero { padding: 56px 0 44px; }
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--akcent-tekst);
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 5.6vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  max-width: 20ch;
+}
+
+.lead {
+  margin: 0;
+  max-width: 62ch;
+  font-size: clamp(16px, 2.1vw, 19px);
+  color: var(--muted);
+}
+
+.hero-akcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 22px;
+}
+
+.hero-fakty {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-fakty li {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.sekcja { padding: 52px 0; border-top: 1px solid var(--border); }
+
+.sekcja-ramka {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sekcja h2 {
+  margin: 0 0 14px;
+  font-size: clamp(23px, 3.4vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  max-width: 28ch;
+}
+
+.sekcja-lead {
+  margin: 0 0 26px;
+  max-width: 64ch;
+  color: var(--muted);
+}
+
+.przypis {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+  max-width: 66ch;
+}
+
+/* ---------- karty ---------- */
+
+.karty { display: grid; gap: 16px; grid-template-columns: 1fr; }
+
+@media (min-width: 720px) {
+  .karty-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.karta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.karta h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  color: var(--text);
+  text-transform: none;
+}
+
+.karta p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.stat { display: flex; flex-direction: column; gap: 8px; }
+
+.stat-liczba {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--text);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-opis { font-size: 14px !important; }
+
+/* ---------- kroki ---------- */
+
+.kroki {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+  counter-reset: krok;
+}
+
+@media (min-width: 720px) {
+  .kroki { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.kroki .karta { position: relative; padding-top: 20px; }
+
+.krok-numer {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--akcent-tekst);
+}
+
+/* ---------- demo ---------- */
+
+.demo-ramka {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  max-width: 660px;
+}
+
+.demo-pasek {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.demo-kropka {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  flex: none;
+}
+
+.demo-rozmowa {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.wiad {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  max-width: 92%;
+  min-width: 0;
+}
+
+.wiad p { margin: 0; font-size: 14.5px; color: var(--text); }
+
+.wiad-autor {
+  font-size: 11px !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted) !important;
+  margin-bottom: 6px !important;
+}
+
+.wiad-klient { align-self: flex-start; }
+
+.wiad-agent {
+  align-self: flex-end;
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.wiad-meta {
+  margin-top: 8px !important;
+  font-size: 12px !important;
+  color: var(--muted) !important;
+}
+
+.wiad-eskalacja {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--warn) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--warn) 45%, var(--border));
+}
+
+/* ---------- cennik ---------- */
+
+.cennik .karta { display: flex; flex-direction: column; gap: 10px; }
+
+.cennik .cena {
+  color: var(--text);
+  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cennik .cena strong { font-size: 26px; letter-spacing: -.02em; }
+.cennik .cena span { color: var(--muted); font-size: 14px; }
+
+.cena-uwaga { font-size: 13px !important; }
+
+.karta-wyrozniona {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  box-shadow: 0 14px 40px rgba(79, 140, 255, .16);
+}
+
+.etykieta {
+  display: inline-block;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--akcent-tekst) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 999px;
+  padding: 4px 10px;
+  align-self: flex-start;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq { display: grid; gap: 10px; }
+
+.faq details {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 4px 18px;
+}
+
+.faq summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+  color: var(--akcent-tekst);
+  flex: none;
+}
+
+.faq details[open] summary::after { content: "–"; }
+
+.faq details p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 68ch;
+}
+
+/* ---------- formularz ---------- */
+
+.sekcja-zapis { padding: 56px 0 64px; }
+
+.karta-zapisu { padding: 26px; }
+
+.karta-zapisu h2 { margin-top: 0; }
+
+.pole { margin-bottom: 16px; }
+
+.pole label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.wymagane, .opcjonalne { font-weight: 400; color: var(--muted); font-size: 13px; }
+
+.pole input[type="email"],
+.pole input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.pole input[type="email"]:focus,
+.pole input[type="text"]:focus {
+  border-color: var(--accent);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, .28);
+}
+
+.pole input[aria-invalid="true"] { border-color: var(--danger); }
+
+.pole-opis {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  color: var(--danger);
+}
+
+.pole-pulapka {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.pole-zgoda {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  margin: 20px 0 6px;
+}
+
+.pole-zgoda input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+.pole-zgoda label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.pole-zgoda .pole-opis { grid-column: 2; }
+
+.blad-formularza {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--danger) 50%, var(--border));
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  color: var(--text);
+  font-size: 14px;
+}
+
+.btn-szeroki { width: 100%; justify-content: center; margin-top: 18px; }
+
+.formularz-uwaga {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.bez-js {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.bez-js p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.bez-js p:last-child { margin-bottom: 0; }
+
+.potwierdzenie { text-align: left; }
+
+.potwierdzenie-znak {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 14px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-2) 22%, transparent);
+  color: var(--accent-2);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.potwierdzenie h2 { margin: 0 0 10px; }
+
+.potwierdzenie p { color: var(--muted); margin: 0 0 14px; }
+
+.potwierdzenie .btn { margin-top: 4px; }
+
+/* ---------- stopka ---------- */
+
+.stopka {
+  border-top: 1px solid var(--border);
+  padding: 26px 0 40px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.stopka-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stopka p { margin: 0; }
+.stopka a { color: var(--akcent-tekst); }
+
+/* ---------- małe ekrany ---------- */
+
+@media (max-width: 520px) {
+  .wrap, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+  .hero { padding: 34px 0 30px; }
+  .sekcja { padding: 38px 0; }
+  .karta, .karta-zapisu { padding: 18px; }
+  .topbar nav { gap: 0; }
+  .topbar nav a { padding: 8px 7px; font-size: 13px; }
+  .brand span:last-child { font-size: 13px; }
+  .hero-fakty li { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+  .btn { transition: none; }
+}
