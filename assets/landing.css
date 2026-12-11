@@ -599,7 +599,15 @@ section[id], main[id] { scroll-margin-top: 84px; }
 /* Na telefonie pasek pokazuje tylko nazwę i wezwanie do zapisu,
    żeby sticky nagłówek nie zajmował ćwiartki ekranu. */
 @media (max-width: 640px) {
+  .topbar-inner { flex-wrap: nowrap; gap: 8px; }
   .topbar nav a:not(.nav-cta) { display: none; }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar nav .nav-cta { margin-left: 0; }
   section[id], main[id] { scroll-margin-top: 64px; }
 }
 
