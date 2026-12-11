@@ -130,6 +130,9 @@ body {
 
 .hero { padding: 56px 0 44px; }
 
+/* Sticky pasek nie może zasłaniać nagłówka sekcji po kliknięciu w kotwicę. */
+section[id], main[id] { scroll-margin-top: 84px; }
+
 .eyebrow {
   margin: 0 0 12px;
   font-size: 12px;
@@ -592,6 +595,13 @@ body {
 .stopka a { color: var(--akcent-tekst); }
 
 /* ---------- małe ekrany ---------- */
+
+/* Na telefonie pasek pokazuje tylko nazwę i wezwanie do zapisu,
+   żeby sticky nagłówek nie zajmował ćwiartki ekranu. */
+@media (max-width: 640px) {
+  .topbar nav a:not(.nav-cta) { display: none; }
+  section[id], main[id] { scroll-margin-top: 64px; }
+}
 
 @media (max-width: 520px) {
   .wrap, .topbar-inner { padding-left: 16px; padding-right: 16px; }
