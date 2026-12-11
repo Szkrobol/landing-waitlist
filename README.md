@@ -139,7 +139,7 @@ sudo -u postgres bash tests/rls-postgres.sh   # 12 sprawdzeń RLS na PostgreSQL
 
 ## Lighthouse (mobile)
 
-Wynik lokalny, Chrome headless, kategorie bez PWA:
+Wynik lokalny i na produkcji (https://szkrobol.github.io/landing-waitlist/), Chrome headless, formularz mobilny, kategorie bez PWA:
 
 | Kategoria | Wynik |
 | --- | --- |
@@ -149,6 +149,8 @@ Wynik lokalny, Chrome headless, kategorie bez PWA:
 | SEO | 100 |
 
 Strona nie ma zewnętrznych fontów, bibliotek ani obrazów rastrowych w treści (poza obrazem OG, który nie ładuje się na stronie). JavaScript to dwa małe pliki, bez frameworka.
+
+Uwaga przy powtarzaniu pomiaru: jeśli w przeglądarce działają rozszerzenia (na przykład wtyczka automatyzacji wpięta na stałe w profil), ich skrypty wchodzą do strony i podnoszą TBT. W takim środowisku wynik spada do około 86 mimo identycznej strony. Pomiar z `--disable-extensions` daje 100.
 
 ## Wdrożenie
 
